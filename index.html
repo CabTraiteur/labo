@@ -24,7 +24,7 @@ function pick(){
 if("serviceWorker" in navigator){ try{ navigator.serviceWorker.register("sw.js"); }catch(e){} }
 window.addEventListener("load", function(){
   var a=pick();
-  document.open(); document.write(a.html); document.close();
+  document.open(); document.write(String(a.html).replace(/<head>/i,"<head><link rel=\"manifest\" href=\"manifest.webmanifest\"><link rel=\"icon\" href=\"icon-192.png\"><link rel=\"apple-touch-icon\" href=\"icon-192.png\"><meta name=\"theme-color\" content=\"#1e2a24\">")); document.close();
 });
 </script>
 </body>
