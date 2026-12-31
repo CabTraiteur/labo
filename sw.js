@@ -1,6 +1,6 @@
 // Garde le lanceur sur le téléphone pour ouvrir l'app sans réseau (frigo de chargement).
 // Réseau d'abord (nouveau lanceur publié), sinon la copie gardée.
-const C="labo-v4", FILES=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png"];
+const C="labo-v5", FILES=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>{ e.waitUntil(caches.open(C).then(c=>c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate",e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k))))); self.clients.claim(); });
 self.addEventListener("fetch",e=>{
